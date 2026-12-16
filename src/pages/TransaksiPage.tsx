@@ -22,6 +22,7 @@ import {
   getTodayYmd
 } from '../utils/format';
 import { Modal } from '../components/Modal';
+import { NumericInput } from '../components/NumericInput';
 import { CategoryIcon } from '../components/CategoryIcon';
 
 const PAGE_LIMIT = 20;
@@ -707,15 +708,12 @@ export const TransaksiPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1.5">Nominal (Rp)</label>
-            <input
-              type="number"
-              min="1"
-              step="1"
+            <label className="block text-xs font-semibold text-slate-300 mb-1.5">Nominal</label>
+            <NumericInput
               value={fNominal}
-              onChange={(e) => setFNominal(e.target.value)}
-              placeholder="Contoh: 50000"
-              className="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-lg font-extrabold text-white focus:outline-none focus:border-violet-400"
+              onChange={setFNominal}
+              placeholder="50.000"
+              size="lg"
               required
             />
           </div>
@@ -827,14 +825,12 @@ export const TransaksiPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1.5">Nominal Transfer (Rp)</label>
-            <input
-              type="number"
-              min="1"
+            <label className="block text-xs font-semibold text-slate-300 mb-1.5">Nominal Transfer</label>
+            <NumericInput
               value={tfNominal}
-              onChange={(e) => setTfNominal(e.target.value)}
-              placeholder="Contoh: 500000"
-              className="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-lg font-extrabold text-white focus:outline-none focus:border-violet-400"
+              onChange={setTfNominal}
+              placeholder="500.000"
+              size="lg"
               required
             />
           </div>

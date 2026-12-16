@@ -22,6 +22,7 @@ import {
 } from '../utils/format';
 import { WaveStatsChart } from '../components/WaveStatsChart';
 import { Modal } from '../components/Modal';
+import { NumericInput } from '../components/NumericInput';
 import { CategoryIcon } from '../components/CategoryIcon';
 import { gasApi } from '../services/api';
 import { Dompet } from '../types/finance';
@@ -572,12 +573,11 @@ export const BerandaPage: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">Saldo Awal (Rp)</label>
-              <input
-                type="number"
+              <label className="block text-xs font-semibold text-slate-300 mb-1.5">Saldo Awal</label>
+              <NumericInput
                 value={wSaldoAwal}
-                onChange={(e) => setWSaldoAwal(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:outline-none focus:border-violet-400"
+                onChange={setWSaldoAwal}
+                placeholder="0"
               />
             </div>
           </div>

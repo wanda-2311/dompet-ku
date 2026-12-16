@@ -18,6 +18,7 @@ import {
   getTodayYmd
 } from '../utils/format';
 import { Modal } from '../components/Modal';
+import { NumericInput } from '../components/NumericInput';
 
 export const CicilanPage: React.FC = () => {
   const {
@@ -474,26 +475,20 @@ export const CicilanPage: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">Total Harga (Rp)</label>
-              <input
-                type="number"
-                min="1"
+              <label className="block text-xs font-semibold text-slate-300 mb-1.5">Total Harga</label>
+              <NumericInput
                 value={fTotal}
-                onChange={(e) => setFTotal(e.target.value)}
-                placeholder="12000000"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm font-bold text-white focus:outline-none focus:border-violet-400"
+                onChange={setFTotal}
+                placeholder="12.000.000"
                 required
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">DP / Uang Muka (Rp)</label>
-              <input
-                type="number"
-                min="0"
+              <label className="block text-xs font-semibold text-slate-300 mb-1.5">DP / Uang Muka</label>
+              <NumericInput
                 value={fDp}
-                onChange={(e) => setFDp(e.target.value)}
+                onChange={setFDp}
                 placeholder="0"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:outline-none focus:border-violet-400"
               />
             </div>
           </div>
@@ -501,13 +496,13 @@ export const CicilanPage: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1.5">Tenor (Bulan)</label>
-              <input
-                type="number"
-                min="1"
-                max="360"
+              <NumericInput
                 value={fTenor}
-                onChange={(e) => setFTenor(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:outline-none focus:border-violet-400"
+                onChange={setFTenor}
+                currency={false}
+                maxLength={3}
+                maxValue={360}
+                placeholder="12"
                 required
               />
             </div>

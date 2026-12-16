@@ -13,6 +13,7 @@ import { gasApi } from '../services/api';
 import { Tabungan } from '../types/finance';
 import { formatRupiah, getTodayYmd } from '../utils/format';
 import { Modal } from '../components/Modal';
+import { NumericInput } from '../components/NumericInput';
 
 export const TabunganPage: React.FC = () => {
   const {
@@ -443,27 +444,22 @@ export const TabunganPage: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">Target Nominal (Rp)</label>
-              <input
-                type="number"
-                min="1"
+              <label className="block text-xs font-semibold text-slate-300 mb-1.5">Target Nominal</label>
+              <NumericInput
                 value={fTarget}
-                onChange={(e) => setFTarget(e.target.value)}
-                placeholder="10000000"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm font-bold text-white focus:outline-none focus:border-violet-400"
+                onChange={setFTarget}
+                placeholder="10.000.000"
                 required
               />
             </div>
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                Sudah Terkumpul Awal (Rp)
+                Sudah Terkumpul Awal
               </label>
-              <input
-                type="number"
-                min="0"
+              <NumericInput
                 value={fTerkumpul}
-                onChange={(e) => setFTerkumpul(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:outline-none focus:border-violet-400"
+                onChange={setFTerkumpul}
+                placeholder="0"
               />
             </div>
           </div>
@@ -514,14 +510,12 @@ export const TabunganPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1.5">Nominal Setoran (Rp)</label>
-            <input
-              type="number"
-              min="1"
+            <label className="block text-xs font-semibold text-slate-300 mb-1.5">Nominal Setoran</label>
+            <NumericInput
               value={setorNominal}
-              onChange={(e) => setSetorNominal(e.target.value)}
-              placeholder="Contoh: 500000"
-              className="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-lg font-extrabold text-white focus:outline-none focus:border-violet-400"
+              onChange={setSetorNominal}
+              placeholder="500.000"
+              size="lg"
               required
             />
           </div>
