@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #0b0a12;
+    color: #f8fafc;
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.card-surface {
+  background: linear-gradient(180deg, rgba(30, 27, 46, 0.94) 0%, rgba(22, 20, 34, 0.96) 100%);
+  border: 1px solid rgba(167, 139, 250, 0.13);
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.55);
+}
+
+.card-hero-purple {
+  background: linear-gradient(135deg, #d946ef 0%, #8b5cf6 48%, #5b21b6 100%);
+  box-shadow: 0 18px 40px -14px rgba(139, 92, 246, 0.55);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -8px rgba(139, 92, 246, 0.65);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0a12;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2640;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7c3aed;
+}

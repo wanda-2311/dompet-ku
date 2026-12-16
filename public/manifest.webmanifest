@@ -1,0 +1,20 @@
+{
+  "name": "DompetKu — Catat Keuangan",
+  "short_name": "DompetKu",
+  "description": "Aplikasi pencatat keuangan keluarga: multi-dompet, transaksi, kalkulator, tabungan, dana darurat & cicilan.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0B0A12",
+  "theme_color": "#0B0A12",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
