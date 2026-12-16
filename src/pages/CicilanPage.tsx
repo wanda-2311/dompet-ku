@@ -26,7 +26,8 @@ export const CicilanPage: React.FC = () => {
     activeProfile,
     invalidateAndRefresh,
     consumeCalculatorPrefill,
-    showToast
+    showToast,
+    confirmAction
   } = useFinance();
 
   const [statusFilter, setStatusFilter] = useState<'Semua' | 'Berjalan' | 'LUNAS'>('Semua');
@@ -190,7 +191,13 @@ export const CicilanPage: React.FC = () => {
   };
 
   const handleDeleteCicilan = async (c: Cicilan) => {
-    if (!window.confirm('Hapus data cicilan "' + c.namaCicilan + '"?')) return;
+    const ok = await confirmAction({
+      title: 'Hapus Data Cicilan?',
+      message: 'Anda yakin ingin menghapus cicilan "' + c.namaCicilan + '"?',
+      confirmLabel: 'Ya, Hapus',
+      tone: 'danger'
+    });
+    if (!ok) return;
     try {
       await gasApi.deleteCicilan(c.id);
       showToast('Cicilan "' + c.namaCicilan + '" dihapus.');

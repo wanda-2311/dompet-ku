@@ -12,6 +12,15 @@ import { getCurrentMonthYm } from '../utils/format';
 
 const ACTIVE_PROFILE_KEY = 'dompetku_active_profile_id';
 
+export interface ConfirmOptions {
+  title: string;
+  message: string;
+  note?: string;
+  confirmLabel?: string;
+  cancelLabel?: string;
+  tone?: 'danger' | 'warning';
+}
+
 interface FinanceContextValue {
   bootstrap: BootstrapData | null;
   selectedMonth: string;
@@ -38,6 +47,9 @@ interface FinanceContextValue {
   openConfigModal: () => void;
   configModalOpen: boolean;
   closeConfigModal: () => void;
+  confirmState: ConfirmOptions | null;
+  confirmAction: (options: ConfirmOptions) => Promise<boolean>;
+  resolveConfirm: (confirmed: boolean) => void;
 }
 
 const FinanceContext = createContext<FinanceContextValue | undefined>(undefined);
@@ -67,6 +79,8 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const [calculatorPrefill, setCalculatorPrefill] = useState<CalculatorPrefill | null>(null);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const [configModalOpen, setConfigModalOpen] = useState<boolean>(false);
+  const [confirmState, setConfirmState] = useState<ConfirmOptions | null>(null);
+  const confirmResolverRef = useRef<((value: boolean) => void) | null>(null);
 
   // Client-side in-memory caches (0ms perpindahan antar menu)
   const bootstrapCacheRef = useRef<Map<string, BootstrapData>>(new Map());
@@ -83,6 +97,23 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const dismissToast = useCallback((id: number) => {
     setToasts((prev) => prev.filter((item) => item.id !== id));
+  }, []);
+
+  const confirmAction = useCallback((options: ConfirmOptions): Promise<boolean> => {
+    if (confirmResolverRef.current) {
+      confirmResolverRef.current(false);
+    }
+    setConfirmState(options);
+    return new Promise<boolean>((resolve) => {
+      confirmResolverRef.current = resolve;
+    });
+  }, []);
+
+  const resolveConfirm = useCallback((confirmed: boolean) => {
+    const resolver = confirmResolverRef.current;
+    confirmResolverRef.current = null;
+    setConfirmState(null);
+    if (resolver) resolver(confirmed);
   }, []);
 
   const loadBootstrap = useCallback(async (month: string, force = false) => {
@@ -232,7 +263,10 @@ export const FinanceProvider: React.FC<{ children: React.ReactNode }> = ({ child
     dismissToast,
     openConfigModal: () => setConfigModalOpen(true),
     configModalOpen,
-    closeConfigModal: () => setConfigModalOpen(false)
+    closeConfigModal: () => setConfigModalOpen(false),
+    confirmState,
+    confirmAction,
+    resolveConfirm
   };
 
   return <FinanceContext.Provider value={value}>{children}</FinanceContext.Provider>;

@@ -51,7 +51,8 @@ export const TransaksiPage: React.FC = () => {
     getCachedTransaksiSync,
     invalidateAndRefresh,
     consumeCalculatorPrefill,
-    showToast
+    showToast,
+    confirmAction
   } = useFinance();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -275,13 +276,20 @@ export const TransaksiPage: React.FC = () => {
   };
 
   const handleDeleteTrx = async (t: Transaksi) => {
-    let confirmMsg = 'Hapus transaksi "' + t.kategori + '" sebesar ' + formatRupiah(t.nominal) + '?';
+    let note: string | undefined;
     if (t.sumberRef.startsWith('TAB-')) {
-      confirmMsg += '\n\nCatatan: Saldo terkumpul pada target Tabungan terkait juga akan otomatis dikurangi.';
+      note = 'Saldo terkumpul pada target Tabungan terkait juga akan otomatis dikurangi.';
     } else if (t.sumberRef.startsWith('CCL-')) {
-      confirmMsg += '\n\nPeringatan: Ini adalah catatan pembayaran Cicilan. Progress cicilan terkait akan disesuaikan kembali.';
+      note = 'Ini adalah catatan pembayaran Cicilan. Progress cicilan terkait akan disesuaikan kembali.';
     }
-    if (!window.confirm(confirmMsg)) return;
+    const ok = await confirmAction({
+      title: 'Hapus Transaksi?',
+      message: 'Hapus transaksi "' + t.kategori + '" sebesar ' + formatRupiah(t.nominal) + '?',
+      note,
+      confirmLabel: 'Ya, Hapus',
+      tone: 'danger'
+    });
+    if (!ok) return;
 
     try {
       await gasApi.deleteTransaksi(t.id);
@@ -381,7 +389,13 @@ export const TransaksiPage: React.FC = () => {
   };
 
   const handleDeleteKategori = async (id: string, name: string) => {
-    if (!window.confirm('Nonaktifkan kategori "' + name + '"?')) return;
+    const ok = await confirmAction({
+      title: 'Nonaktifkan Kategori?',
+      message: 'Kategori "' + name + '" akan dinonaktifkan dari pilihan form transaksi.',
+      confirmLabel: 'Ya, Nonaktifkan',
+      tone: 'warning'
+    });
+    if (!ok) return;
     try {
       await gasApi.deleteKategori(id);
       await invalidateAndRefresh();

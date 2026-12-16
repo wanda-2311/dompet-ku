@@ -21,7 +21,8 @@ export const TabunganPage: React.FC = () => {
     activeProfile,
     invalidateAndRefresh,
     consumeCalculatorPrefill,
-    showToast
+    showToast,
+    confirmAction
   } = useFinance();
 
   const [tabFilter, setTabFilter] = useState<'Semua' | 'Tabungan' | 'Dana Darurat'>('Semua');
@@ -153,7 +154,13 @@ export const TabunganPage: React.FC = () => {
   };
 
   const handleDeleteTarget = async (t: Tabungan) => {
-    if (!window.confirm('Hapus target "' + t.namaTarget + '"?')) return;
+    const ok = await confirmAction({
+      title: 'Hapus Target ' + t.jenis + '?',
+      message: 'Anda yakin ingin menghapus target "' + t.namaTarget + '"?',
+      confirmLabel: 'Ya, Hapus',
+      tone: 'danger'
+    });
+    if (!ok) return;
     try {
       await gasApi.deleteTabungan(t.id);
       showToast('Target "' + t.namaTarget + '" dihapus.');

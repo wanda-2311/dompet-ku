@@ -36,7 +36,8 @@ export const BerandaPage: React.FC = () => {
     selectedMonth,
     setSelectedMonth,
     invalidateAndRefresh,
-    showToast
+    showToast,
+    confirmAction
   } = useFinance();
   const navigate = useNavigate();
 
@@ -110,7 +111,14 @@ export const BerandaPage: React.FC = () => {
   };
 
   const handleDeleteWallet = async (w: Dompet) => {
-    if (!window.confirm('Arsipkan dompet "' + w.namaDompet + '"? Riwayat transaksi lama tetap aman.')) return;
+    const ok = await confirmAction({
+      title: 'Arsipkan Dompet?',
+      message: 'Dompet "' + w.namaDompet + '" akan diarsipkan dari daftar dompet aktif.',
+      note: 'Riwayat transaksi lama yang memakai dompet ini tetap aman di Google Sheets.',
+      confirmLabel: 'Ya, Arsipkan',
+      tone: 'warning'
+    });
+    if (!ok) return;
     setSavingWallet(true);
     try {
       await gasApi.deleteDompet(w.id);

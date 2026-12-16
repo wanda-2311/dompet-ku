@@ -13,7 +13,8 @@ interface ProfileModalProps {
 const AVATAR_COLORS = ['#8B5CF6', '#D946EF', '#10B981', '#06B6D4', '#F59E0B', '#F43F5E'];
 
 export const ProfileModal: React.FC<ProfileModalProps> = ({ open, onClose }) => {
-  const { bootstrap, activeProfile, setActiveProfileId, invalidateAndRefresh, showToast } = useFinance();
+  const { bootstrap, activeProfile, setActiveProfileId, invalidateAndRefresh, showToast, confirmAction } =
+    useFinance();
   const [nama, setNama] = useState('');
   const [peran, setPeran] = useState('Anggota Keluarga');
   const [warna, setWarna] = useState(AVATAR_COLORS[0]);
@@ -43,7 +44,14 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ open, onClose }) => 
   };
 
   const handleDelete = async (id: string, name: string) => {
-    if (!window.confirm('Nonaktifkan profil "' + name + '"?')) return;
+    const ok = await confirmAction({
+      title: 'Nonaktifkan Profil?',
+      message: 'Profil "' + name + '" akan dinonaktifkan dari daftar pencatat keluarga.',
+      note: 'Riwayat transaksi lama yang dicatat oleh profil ini tetap tersimpan aman.',
+      confirmLabel: 'Ya, Nonaktifkan',
+      tone: 'warning'
+    });
+    if (!ok) return;
     setSubmitting(true);
     try {
       await gasApi.deleteProfil(id);

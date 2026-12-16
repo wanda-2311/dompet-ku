@@ -16,6 +16,7 @@ import { useFinance } from '../context/FinanceContext';
 import { getInitials } from '../utils/format';
 import { ProfileModal } from './ProfileModal';
 import { ConfigModal } from './ConfigModal';
+import { ConfirmModal } from './ConfirmModal';
 import { ToastContainer } from './ToastContainer';
 
 const NAV_ITEMS = [
@@ -276,6 +277,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
       <ProfileModal open={profileOpen} onClose={() => setProfileOpen(false)} />
       <ConfigModal />
+      <ConfirmModal />
       <ToastContainer />
     </div>
   );
