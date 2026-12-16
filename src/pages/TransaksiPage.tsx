@@ -138,7 +138,7 @@ export const TransaksiPage: React.FC = () => {
       }
       setFetching(true);
       try {
-        const res = await getTransaksiCached(targetFilter, { force, limit: PAGE_LIMIT, offset: 0 });
+        const res = await getTransaksiCached(targetFilter, { force, limit: PAGE_LIMIT, appendOffset: 0 });
         setResult(res);
       } catch (err) {
         showToast(err instanceof Error ? err.message : 'Gagal memuat transaksi.', 'error');
