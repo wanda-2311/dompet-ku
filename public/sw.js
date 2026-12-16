@@ -1,9 +1,13 @@
-const CACHE_NAME = 'dompetku-shell-v1';
+const CACHE_NAME = 'dompetku-shell-v2';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_ASSETS)).then(() => self.skipWaiting())
+    caches
+      .open(CACHE_NAME)
+      .then((cache) => cache.addAll(SHELL_ASSETS))
+      .then(() => self.skipWaiting())
+      .catch(() => self.skipWaiting())
   );
 });
 
@@ -22,8 +26,20 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
-  const url = new URL(req.url);
+  let url;
+  try {
+    url = new URL(req.url);
+  } catch (err) {
+    return;
+  }
+
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+    return;
+  }
   if (url.origin !== self.location.origin) {
+    return;
+  }
+  if (url.pathname === '/sw.js') {
     return;
   }
 
@@ -31,27 +47,50 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('/index.html', clone));
+          if (res && res.ok && res.type === 'basic') {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('/index.html', clone)).catch(() => {});
+          }
           return res;
         })
-        .catch(() => caches.match('/index.html'))
+        .catch(() =>
+          caches.match('/index.html').then((cachedHtml) => {
+            if (cachedHtml) return cachedHtml;
+            return new Response(
+              '<!doctype html><html lang="id"><head><meta charset="utf-8"><title>DompetKu Offline</title></head><body style="background:#0B0A12;color:#F8FAFC;font-family:sans-serif;padding:24px;text-align:center;"><h2>DompetKu sedang offline</h2><p>Periksa koneksi internet Anda lalu muat ulang halaman.</p></body></html>',
+              { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+            );
+          })
+        )
     );
     return;
   }
 
   event.respondWith(
     caches.match(req).then((cached) => {
-      const networkFetch = fetch(req)
+      if (cached) {
+        event.waitUntil(
+          fetch(req)
+            .then((res) => {
+              if (res && res.ok && res.type === 'basic') {
+                const clone = res.clone();
+                return caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+              }
+            })
+            .catch(() => {})
+        );
+        return cached;
+      }
+
+      return fetch(req)
         .then((res) => {
-          if (res && res.status === 200) {
+          if (res && res.ok && res.type === 'basic') {
             const clone = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
           }
           return res;
         })
-        .catch(() => cached);
-      return cached || networkFetch;
+        .catch(() => new Response('', { status: 503, statusText: 'Service Unavailable' }));
     })
   );
 });
